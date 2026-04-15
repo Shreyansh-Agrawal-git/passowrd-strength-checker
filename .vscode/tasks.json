@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install Backend Dependencies",
+      "type": "shell",
+      "command": "cd backend && pip install -r requirements.txt",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "Install Frontend Dependencies",
+      "type": "shell",
+      "command": "cd frontend && npm install",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "Start Backend",
+      "type": "shell",
+      "command": "cd backend && uvicorn main:app --reload --port 8000",
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "servers" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Frontend",
+      "type": "shell",
+      "command": "cd frontend && npm run dev",
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "servers" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "🚀 Start Full Stack",
+      "dependsOn": ["Start Backend", "Start Frontend"],
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "📦 Install All Dependencies",
+      "dependsOn": ["Install Backend Dependencies", "Install Frontend Dependencies"],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}
